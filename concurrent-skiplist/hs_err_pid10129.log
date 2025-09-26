@@ -1,0 +1,348 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (mmap) failed to map 257698037760 bytes for committing reserved memory.
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (os_linux.cpp:2720), pid=10129, tid=10130
+#
+# JRE version:  (11.0.2+7) (build )
+# Java VM: OpenJDK 64-Bit Server VM (11.0.2+7-LTS, mixed mode, aot, tiered, g1 gc, linux-amd64)
+# Core dump will be written. Default location: Core dumps may be processed with "/usr/share/apport/apport -p%p -s%s -c%c -d%d -P%P -u%u -g%g -F%F -- %E" (or dumping to /home/dohun/concurrent-skiplist/core.10129)
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/home/dohun/.cache/bazel/_bazel_dohun/c8512f5fdbc7f09442458982f372d900 --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED -Xverify:none -Djava.util.logging.config.file=/home/dohun/.cache/bazel/_bazel_dohun/c8512f5fdbc7f09442458982f372d900/javalog.properties -Dcom.google.devtools.build.lib.util.LogHandlerQuerier.class=com.google.devtools.build.lib.util.SimpleLogHandler$HandlerQuerier -XX:-MaxFDLimit -Djava.library.path=/home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c/embedded_tools/jdk/lib/jli:/home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c/embedded_tools/jdk/lib:/home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c/embedded_tools/jdk/lib/server:/home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c/ -Dfile.encoding=ISO-8859-1 -Xmx2500m -Xms2500m -Xms240g -Xmx240g -Xms240g /home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c/A-server.jar --max_idle_secs=10800 --shutdown_on_low_sys_mem=0 --connect_timeout_secs=30 --output_user_root=/home/dohun/.cache/bazel/_bazel_dohun --install_base=/home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c --install_md5=5f3a0e9dbcdf67475c08459b42b1f93c --output_base=/home/dohun/.cache/bazel/_bazel_dohun/c8512f5fdbc7f09442458982f372d900 --workspace_directory=/home/dohun/concurrent-skiplist --default_system_javabase=/usr/lib/jvm/java-21-openjdk-amd64 --deep_execroot --expand_configs_in_place --idle_server_tasks --noexperimental_oom_more_eagerly --experimental_oom_more_eagerly_threshold=100 --write_command_log --nowatchfs --nofatal_event_bus_exceptions --client_debug=false --host_jvm_args=-Xmx2500m --host_jvm_args=-Xms2500m --host_jvm_args=-Xms240g --host_jvm_args=-Xmx240g --host_jvm_args=-Xms240g --product_name=Bazel --noincompatible_enable_execution_transition --option_sources=host_Ujvm_Uargs:
+
+Host: Intel(R) Xeon(R) CPU @ 3.10GHz, 60 cores, 236G, Ubuntu 24.04.3 LTS
+Time: Wed Aug 13 06:26:04 2025 UTC elapsed time: 0 seconds (0d 0h 0m 0s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x0000770684011800):  JavaThread "Unknown thread" [_thread_in_vm, id=10130, stack(0x000077068b900000,0x000077068ba00000)]
+
+Stack: [0x000077068b900000,0x000077068ba00000],  sp=0x000077068b9fe260,  free space=1016k
+Native frames: (J=compiled Java code, A=aot compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [libjvm.so+0xe061ba]  VMError::report_and_die(int, char const*, char const*, __va_list_tag*, Thread*, unsigned char*, void*, void*, char const*, int, unsigned long)+0x18a
+V  [libjvm.so+0xe06fbb]  VMError::report_and_die(Thread*, char const*, int, unsigned long, VMErrorType, char const*, __va_list_tag*)+0x2b
+V  [libjvm.so+0x6b9078]  report_vm_out_of_memory(char const*, int, unsigned long, VMErrorType, char const*, ...)+0xd8
+V  [libjvm.so+0xc03249]  os::pd_commit_memory_or_exit(char*, unsigned long, unsigned long, bool, char const*)+0xe9
+V  [libjvm.so+0xbfaaed]  os::commit_memory_or_exit(char*, unsigned long, unsigned long, bool, char const*)+0x1d
+V  [libjvm.so+0x7cbad1]  G1PageBasedVirtualSpace::commit_preferred_pages(unsigned long, unsigned long)+0x71
+V  [libjvm.so+0x7cbe3e]  G1PageBasedVirtualSpace::commit(unsigned long, unsigned long)+0x11e
+V  [libjvm.so+0x7d4fc6]  G1RegionsLargerThanCommitSizeMapper::commit_regions(unsigned int, unsigned long, WorkGang*)+0x46
+V  [libjvm.so+0x8511f9]  HeapRegionManager::commit_regions(unsigned int, unsigned long, WorkGang*)+0x89
+V  [libjvm.so+0x851c74]  HeapRegionManager::make_regions_available(unsigned int, unsigned int, WorkGang*)+0x34
+V  [libjvm.so+0x8521a1]  HeapRegionManager::expand_by(unsigned int, WorkGang*)+0x71
+V  [libjvm.so+0x796287]  G1CollectedHeap::expand(unsigned long, WorkGang*, double*)+0xd7
+V  [libjvm.so+0x796952]  G1CollectedHeap::initialize()+0x652
+V  [libjvm.so+0xdc22d1]  Universe::initialize_heap()+0x41
+V  [libjvm.so+0xdc2584]  universe_init()+0x44
+V  [libjvm.so+0x868bb7]  init_globals()+0x57
+V  [libjvm.so+0xda04d8]  Threads::create_vm(JavaVMInitArgs*, bool*)+0x2f8
+V  [libjvm.so+0x91c336]  JNI_CreateJavaVM+0x56
+C  [libjli.so+0x47b1]  JavaMain+0x81
+C  [libc.so.6+0x9caa4]
+
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x000000002810b160, length=0, elements={
+}
+
+Java Threads: ( => current thread )
+
+Other Threads:
+  0x000077068402b800 GCTaskThread "GC Thread#0" [stack: 0x0000770689f00000,0x000077068a000000] [id=10131]
+  0x00007706840da800 ConcurrentGCThread "G1 Main Marker" [stack: 0x00007706709ea000,0x0000770670aea000] [id=10132]
+  0x00007706840dc800 ConcurrentGCThread "G1 Conc#0" [stack: 0x00007706708e8000,0x00007706709e8000] [id=10133]
+
+[error occurred during error reporting (printing all threads), id 0xb, SIGSEGV (0xb) at pc=0x000077068a7ae2a5]
+
+VM state:not at safepoint (not fully initialized)
+
+VM Mutex/Monitor currently owned by a thread:  ([mutex/lock_event])
+[0x000077068400ff60] Heap_lock - owner thread: 0x0000770684011800
+
+GC Heap History (0 events):
+No events
+
+Deoptimization events (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (0 events):
+No events
+
+Events (0 events):
+No events
+
+
+Dynamic libraries:
+00400000-00401000 r-xp 00000000 08:01 791847                             /home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c/embedded_tools/jdk/bin/java
+00601000-00602000 rw-p 00001000 08:01 791847                             /home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c/embedded_tools/jdk/bin/java
+28106000-28127000 rw-p 00000000 00:00 0                                  [heap]
+76c824000000-76c824021000 rw-p 00000000 00:00 0 
+76c824021000-76c828000000 ---p 00000000 00:00 0 
+76c829b7a000-76c82c021000 rw-p 00000000 00:00 0 
+76c82c021000-76c830000000 ---p 00000000 00:00 0 
+76c8300e1000-76c832000000 rw-p 00000000 00:00 0 
+76c832000000-76ca6c000000 ---p 00000000 00:00 0 
+76ca6c000000-77066c000000 ---p 00000000 00:00 0 
+77066c000000-77066c021000 rw-p 00000000 00:00 0 
+77066c021000-770670000000 ---p 00000000 00:00 0 
+7706700de000-7706708e6000 rw-p 00000000 00:00 0 
+7706708e6000-7706708e7000 ---p 00000000 00:00 0 
+7706708e7000-7706709e8000 rw-p 00000000 00:00 0 
+7706709e8000-7706709e9000 ---p 00000000 00:00 0 
+7706709e9000-770670aea000 rw-p 00000000 00:00 0 
+770670aea000-770673000000 rw-p 00000000 00:00 0 
+770673000000-770673270000 rwxp 00000000 00:00 0 
+770673270000-7706737cd000 ---p 00000000 00:00 0 
+7706737cd000-770673a3d000 rwxp 00000000 00:00 0 
+770673a3d000-77067abe6000 ---p 00000000 00:00 0 
+77067abe6000-77067ae56000 rwxp 00000000 00:00 0 
+77067ae56000-770682000000 ---p 00000000 00:00 0 
+770682000000-770683eec000 r--s 00000000 08:01 791913                     /home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c/embedded_tools/jdk/lib/modules
+770683eff000-7706841ab000 rw-p 00000000 00:00 0 
+7706841ab000-770688000000 ---p 00000000 00:00 0 
+7706880f1000-770689000000 rw-p 00000000 00:00 0 
+770689000000-77068901a000 r-xp 00000000 08:01 791903                     /home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c/embedded_tools/jdk/lib/libjimage.so
+77068901a000-770689219000 ---p 0001a000 08:01 791903                     /home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c/embedded_tools/jdk/lib/libjimage.so
+770689219000-77068921b000 rw-p 00019000 08:01 791903                     /home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c/embedded_tools/jdk/lib/libjimage.so
+77068921b000-77068922d000 rw-p 00000000 00:00 0 
+7706892ff000-770689400000 rw-p 00000000 00:00 0 
+770689400000-770689407000 r-xp 00000000 08:01 791912                     /home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c/embedded_tools/jdk/lib/libzip.so
+770689407000-770689607000 ---p 00007000 08:01 791912                     /home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c/embedded_tools/jdk/lib/libzip.so
+770689607000-770689608000 rw-p 00007000 08:01 791912                     /home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c/embedded_tools/jdk/lib/libzip.so
+7706896ff000-770689800000 rw-p 00000000 00:00 0 
+770689800000-770689829000 r-xp 00000000 08:01 791901                     /home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c/embedded_tools/jdk/lib/libjava.so
+770689829000-770689a29000 ---p 00029000 08:01 791901                     /home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c/embedded_tools/jdk/lib/libjava.so
+770689a29000-770689a2b000 rw-p 00029000 08:01 791901                     /home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c/embedded_tools/jdk/lib/libjava.so
+770689aff000-770689c00000 rw-p 00000000 00:00 0 
+770689c00000-770689c0d000 r-xp 00000000 08:01 791911                     /home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c/embedded_tools/jdk/lib/libverify.so
+770689c0d000-770689e0c000 ---p 0000d000 08:01 791911                     /home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c/embedded_tools/jdk/lib/libverify.so
+770689e0c000-770689e0e000 rw-p 0000c000 08:01 791911                     /home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c/embedded_tools/jdk/lib/libverify.so
+770689efe000-770689eff000 ---p 00000000 00:00 0 
+770689eff000-77068a000000 rw-p 00000000 00:00 0 
+77068a000000-77068b12f000 r-xp 00000000 08:01 791922                     /home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c/embedded_tools/jdk/lib/server/libjvm.so
+77068b12f000-77068b32e000 ---p 0112f000 08:01 791922                     /home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c/embedded_tools/jdk/lib/server/libjvm.so
+77068b32e000-77068b403000 r--p 0112e000 08:01 791922                     /home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c/embedded_tools/jdk/lib/server/libjvm.so
+77068b403000-77068b43d000 rw-p 01203000 08:01 791922                     /home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c/embedded_tools/jdk/lib/server/libjvm.so
+77068b43d000-77068b4a8000 rw-p 00000000 00:00 0 
+77068b517000-77068b51c000 rw-p 00000000 00:00 0 
+77068b51c000-77068b600000 ---p 00000000 00:00 0 
+77068b600000-77068b628000 r--p 00000000 08:01 6678                       /usr/lib/x86_64-linux-gnu/libc.so.6
+77068b628000-77068b7b0000 r-xp 00028000 08:01 6678                       /usr/lib/x86_64-linux-gnu/libc.so.6
+77068b7b0000-77068b7ff000 r--p 001b0000 08:01 6678                       /usr/lib/x86_64-linux-gnu/libc.so.6
+77068b7ff000-77068b803000 r--p 001fe000 08:01 6678                       /usr/lib/x86_64-linux-gnu/libc.so.6
+77068b803000-77068b805000 rw-p 00202000 08:01 6678                       /usr/lib/x86_64-linux-gnu/libc.so.6
+77068b805000-77068b812000 rw-p 00000000 00:00 0 
+77068b817000-77068b81c000 rw-p 00000000 00:00 0 
+77068b81c000-77068b900000 ---p 00000000 00:00 0 
+77068b900000-77068b904000 ---p 00000000 00:00 0 
+77068b904000-77068ba00000 rw-p 00000000 00:00 0 
+77068ba00000-77068ba0f000 r-xp 00000000 08:01 791895                     /home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c/embedded_tools/jdk/lib/jli/libjli.so
+77068ba0f000-77068bc0f000 ---p 0000f000 08:01 791895                     /home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c/embedded_tools/jdk/lib/jli/libjli.so
+77068bc0f000-77068bc10000 rw-p 0000f000 08:01 791895                     /home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c/embedded_tools/jdk/lib/jli/libjli.so
+77068bcc0000-77068bcc5000 rw-p 00000000 00:00 0 
+77068bcc5000-77068bcd0000 ---p 00000000 00:00 0 
+77068bcd0000-77068bcd8000 rw-s 00000000 08:01 1048621                    /tmp/hsperfdata_dohun/10129
+77068bcd8000-77068bcd9000 r--p 00000000 08:01 6692                       /usr/lib/x86_64-linux-gnu/librt.so.1
+77068bcd9000-77068bcda000 r-xp 00001000 08:01 6692                       /usr/lib/x86_64-linux-gnu/librt.so.1
+77068bcda000-77068bcdb000 r--p 00002000 08:01 6692                       /usr/lib/x86_64-linux-gnu/librt.so.1
+77068bcdb000-77068bcdc000 r--p 00002000 08:01 6692                       /usr/lib/x86_64-linux-gnu/librt.so.1
+77068bcdc000-77068bcdd000 rw-p 00003000 08:01 6692                       /usr/lib/x86_64-linux-gnu/librt.so.1
+77068bcdd000-77068bced000 r--p 00000000 08:01 6681                       /usr/lib/x86_64-linux-gnu/libm.so.6
+77068bced000-77068bd6c000 r-xp 00010000 08:01 6681                       /usr/lib/x86_64-linux-gnu/libm.so.6
+77068bd6c000-77068bdc4000 r--p 0008f000 08:01 6681                       /usr/lib/x86_64-linux-gnu/libm.so.6
+77068bdc4000-77068bdc5000 r--p 000e7000 08:01 6681                       /usr/lib/x86_64-linux-gnu/libm.so.6
+77068bdc5000-77068bdc6000 rw-p 000e8000 08:01 6681                       /usr/lib/x86_64-linux-gnu/libm.so.6
+77068bdc6000-77068bdcb000 rw-p 00000000 00:00 0 
+77068bdcb000-77068bdcc000 r--p 00000000 08:01 6680                       /usr/lib/x86_64-linux-gnu/libdl.so.2
+77068bdcc000-77068bdcd000 r-xp 00001000 08:01 6680                       /usr/lib/x86_64-linux-gnu/libdl.so.2
+77068bdcd000-77068bdce000 r--p 00002000 08:01 6680                       /usr/lib/x86_64-linux-gnu/libdl.so.2
+77068bdce000-77068bdcf000 r--p 00002000 08:01 6680                       /usr/lib/x86_64-linux-gnu/libdl.so.2
+77068bdcf000-77068bdd0000 rw-p 00003000 08:01 6680                       /usr/lib/x86_64-linux-gnu/libdl.so.2
+77068bdd0000-77068bdd1000 r--p 00000000 08:01 6690                       /usr/lib/x86_64-linux-gnu/libpthread.so.0
+77068bdd1000-77068bdd2000 r-xp 00001000 08:01 6690                       /usr/lib/x86_64-linux-gnu/libpthread.so.0
+77068bdd2000-77068bdd3000 r--p 00002000 08:01 6690                       /usr/lib/x86_64-linux-gnu/libpthread.so.0
+77068bdd3000-77068bdd4000 r--p 00002000 08:01 6690                       /usr/lib/x86_64-linux-gnu/libpthread.so.0
+77068bdd4000-77068bdd5000 rw-p 00003000 08:01 6690                       /usr/lib/x86_64-linux-gnu/libpthread.so.0
+77068bdd5000-77068bdd7000 r--p 00000000 08:01 5142                       /usr/lib/x86_64-linux-gnu/libz.so.1.3
+77068bdd7000-77068bde9000 r-xp 00002000 08:01 5142                       /usr/lib/x86_64-linux-gnu/libz.so.1.3
+77068bde9000-77068bdef000 r--p 00014000 08:01 5142                       /usr/lib/x86_64-linux-gnu/libz.so.1.3
+77068bdef000-77068bdf0000 r--p 0001a000 08:01 5142                       /usr/lib/x86_64-linux-gnu/libz.so.1.3
+77068bdf0000-77068bdf1000 rw-p 0001b000 08:01 5142                       /usr/lib/x86_64-linux-gnu/libz.so.1.3
+77068bdf6000-77068bdf7000 ---p 00000000 00:00 0 
+77068bdf7000-77068bdf8000 r--p 00000000 00:00 0 
+77068bdf8000-77068bdfa000 rw-p 00000000 00:00 0 
+77068bdfa000-77068bdfc000 r--p 00000000 00:00 0                          [vvar]
+77068bdfc000-77068bdfe000 r--p 00000000 00:00 0                          [vvar_vclock]
+77068bdfe000-77068be00000 r-xp 00000000 00:00 0                          [vdso]
+77068be00000-77068be01000 r--p 00000000 08:01 6675                       /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+77068be01000-77068be2c000 r-xp 00001000 08:01 6675                       /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+77068be2c000-77068be36000 r--p 0002c000 08:01 6675                       /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+77068be36000-77068be38000 r--p 00036000 08:01 6675                       /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+77068be38000-77068be3a000 rw-p 00038000 08:01 6675                       /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7ffe134cb000-7ffe134ed000 rw-p 00000000 00:00 0                          [stack]
+ffffffffff600000-ffffffffff601000 --xp 00000000 00:00 0                  [vsyscall]
+
+
+VM Arguments:
+jvm_args: -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/home/dohun/.cache/bazel/_bazel_dohun/c8512f5fdbc7f09442458982f372d900 --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED -Xverify:none -Djava.util.logging.config.file=/home/dohun/.cache/bazel/_bazel_dohun/c8512f5fdbc7f09442458982f372d900/javalog.properties -Dcom.google.devtools.build.lib.util.LogHandlerQuerier.class=com.google.devtools.build.lib.util.SimpleLogHandler$HandlerQuerier -XX:-MaxFDLimit -Djava.library.path=/home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c/embedded_tools/jdk/lib/jli:/home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c/embedded_tools/jdk/lib:/home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c/embedded_tools/jdk/lib/server:/home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c/ -Dfile.encoding=ISO-8859-1 -Xmx2500m -Xms2500m -Xms240g -Xmx240g -Xms240g 
+java_command: /home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c/A-server.jar --max_idle_secs=10800 --shutdown_on_low_sys_mem=0 --connect_timeout_secs=30 --output_user_root=/home/dohun/.cache/bazel/_bazel_dohun --install_base=/home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c --install_md5=5f3a0e9dbcdf67475c08459b42b1f93c --output_base=/home/dohun/.cache/bazel/_bazel_dohun/c8512f5fdbc7f09442458982f372d900 --workspace_directory=/home/dohun/concurrent-skiplist --default_system_javabase=/usr/lib/jvm/java-21-openjdk-amd64 --deep_execroot --expand_configs_in_place --idle_server_tasks --noexperimental_oom_more_eagerly --experimental_oom_more_eagerly_threshold=100 --write_command_log --nowatchfs --nofatal_event_bus_exceptions --client_debug=false --host_jvm_args=-Xmx2500m --host_jvm_args=-Xms2500m --host_jvm_args=-Xms240g --host_jvm_args=-Xmx240g --host_jvm_args=-Xms240g --product_name=Bazel --noincompatible_enable_execution_transition --option_sources=host_Ujvm_Uargs:
+java_class_path (initial): /home/dohun/.cache/bazel/_bazel_dohun/install/5f3a0e9dbcdf67475c08459b42b1f93c/A-server.jar
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+     bool BytecodeVerificationLocal                = false                                     {product} {command line}
+     bool BytecodeVerificationRemote               = false                                     {product} {command line}
+     intx CICompilerCount                          = 15                                        {product} {ergonomic}
+     uint ConcGCThreads                            = 10                                        {product} {ergonomic}
+     uint G1ConcRefinementThreads                  = 40                                        {product} {ergonomic}
+   size_t G1HeapRegionSize                         = 33554432                                  {product} {ergonomic}
+    uintx GCDrainStackTargetSize                   = 64                                        {product} {ergonomic}
+     bool HeapDumpOnOutOfMemoryError               = true                                   {manageable} {command line}
+    ccstr HeapDumpPath                             = /home/dohun/.cache/bazel/_bazel_dohun/c8512f5fdbc7f09442458982f372d900         {manageable} {command line}
+   size_t InitialHeapSize                          = 257698037760                              {product} {command line}
+   size_t MarkStackSize                            = 4194304                                   {product} {ergonomic}
+     bool MaxFDLimit                               = false                                     {product} {command line}
+   size_t MaxHeapSize                              = 257698037760                              {product} {command line}
+   size_t MinHeapDeltaBytes                        = 33554432                                  {product} {ergonomic}
+    uintx NonNMethodCodeHeapSize                   = 8178940                                {pd product} {ergonomic}
+    uintx NonProfiledCodeHeapSize                  = 121739650                              {pd product} {ergonomic}
+    uintx ProfiledCodeHeapSize                     = 121739650                              {pd product} {ergonomic}
+    uintx ReservedCodeCacheSize                    = 251658240                              {pd product} {ergonomic}
+     bool SegmentedCodeCache                       = true                                      {product} {ergonomic}
+     bool UseG1GC                                  = true                                      {product} {ergonomic}
+
+Logging:
+Log output configuration:
+ #0: stdout all=warning uptime,level,tags
+ #1: stderr all=off uptime,level,tags
+
+Environment Variables:
+PATH=/home/dohun/bin:/home/dohun/.vscode-server/cli/servers/Stable-e3550cfac4b63ca4eafca7b601f0d2885817fd1f/server/bin/remote-cli:/home/dohun/bin:/home/dohun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+SHELL=/bin/bash
+
+Signal Handlers:
+SIGSEGV: [libjvm.so+0xe07000], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGBUS: [libjvm.so+0xe07000], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGFPE: [libjvm.so+0xe07000], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGPIPE: [libjvm.so+0xbff110], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGXFSZ: [libjvm.so+0xbff110], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGILL: [libjvm.so+0xe07000], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGUSR2: [libjvm.so+0xbff400], sa_mask[0]=00000000000000000000000000000000, sa_flags=SA_RESTART|SA_SIGINFO
+SIGHUP: SIG_IGN, sa_mask[0]=00000000000000000000000000000000, sa_flags=none
+SIGINT: SIG_DFL, sa_mask[0]=00000000000000000000000000000000, sa_flags=none
+SIGTERM: SIG_DFL, sa_mask[0]=00000000000000000000000000000000, sa_flags=none
+SIGQUIT: SIG_DFL, sa_mask[0]=00000000000000000000000000000000, sa_flags=none
+
+
+---------------  S Y S T E M  ---------------
+
+OS:DISTRIB_ID=Ubuntu
+DISTRIB_RELEASE=24.04
+DISTRIB_CODENAME=noble
+DISTRIB_DESCRIPTION="Ubuntu 24.04.3 LTS"
+uname:Linux 6.14.0-1012-gcp #12~24.04.1-Ubuntu SMP Wed Jul 16 22:36:08 UTC 2025 x86_64
+libc:glibc 2.39 NPTL 2.39 
+rlimit: STACK 8192k, CORE 0k, NPROC 966864, NOFILE 1048576, AS infinity, DATA infinity, FSIZE infinity
+load average:0.71 8.22 10.13
+
+/proc/meminfo:
+MemTotal:       247587084 kB
+MemFree:        244006176 kB
+MemAvailable:   244710336 kB
+Buffers:           43800 kB
+Cached:          2042420 kB
+SwapCached:            0 kB
+Active:          1098336 kB
+Inactive:        1408328 kB
+Active(anon):     430468 kB
+Inactive(anon):        0 kB
+Active(file):     667868 kB
+Inactive(file):  1408328 kB
+Unevictable:       27296 kB
+Mlocked:           27296 kB
+SwapTotal:             0 kB
+SwapFree:              0 kB
+Zswap:                 0 kB
+Zswapped:              0 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+AnonPages:        447892 kB
+Mapped:           336100 kB
+Shmem:              1272 kB
+KReclaimable:      75944 kB
+Slab:             302520 kB
+SReclaimable:      75944 kB
+SUnreclaim:       226576 kB
+KernelStack:       15456 kB
+PageTables:        14140 kB
+SecPageTables:         0 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:    123793540 kB
+Committed_AS:    2904156 kB
+VmallocTotal:   34359738367 kB
+VmallocUsed:      246452 kB
+VmallocChunk:          0 kB
+Percpu:            37888 kB
+HardwareCorrupted:     0 kB
+AnonHugePages:         0 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+FileHugePages:         0 kB
+FilePmdMapped:         0 kB
+Unaccepted:            0 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+Hugetlb:               0 kB
+DirectMap4k:      107272 kB
+DirectMap2M:     5132288 kB
+DirectMap1G:    248512512 kB
+
+
+/proc/sys/kernel/threads-max (system-wide limit on the number of threads):
+1933728
+
+
+/proc/sys/vm/max_map_count (maximum number of memory map areas a process may have):
+1048576
+
+
+/proc/sys/kernel/pid_max (system-wide limit on number of process identifiers):
+4194304
+
+
+
+
+CPU:total 60 (initial active 60) (15 cores per cpu, 2 threads per core) family 6 model 85 stepping 7, cmov, cx8, fxsr, mmx, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, avx, avx2, aes, clmul, erms, rtm, 3dnowpref, lzcnt, ht, tsc, tscinvbit, bmi1, bmi2, adx, evex, fma
+CPU Model and flags from /proc/cpuinfo:
+model name	: Intel(R) Xeon(R) CPU @ 3.10GHz
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq monitor ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm mpx avx512f avx512dq rdseed adx smap clflushopt clwb avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves arat avx512_vnni md_clear arch_capabilities
+
+Memory: 4k page, physical 247587084k(244006176k free), swap 0k(0k free)
+
+vm_info: OpenJDK 64-Bit Server VM (11.0.2+7-LTS) for linux-amd64 JRE (Zulu11.29+3-CA) (11.0.2+7-LTS), built on Jan 16 2019 19:43:40 by "tester" with gcc 4.9.2 20150212 (Red Hat 4.9.2-6)
+
+END.
